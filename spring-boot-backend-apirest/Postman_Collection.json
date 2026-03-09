@@ -1,0 +1,524 @@
+{
+  "info": {
+    "name": "API REST Completa - Franquicias, Clientes y Pólizas",
+    "description": "Colección completa de endpoints para pruebas",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "🧑 MÓDULO CLIENTES",
+      "item": [
+        {
+          "name": "Listar todos los clientes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/clientes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "clientes"]
+            }
+          }
+        },
+        {
+          "name": "Obtener cliente por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/clientes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "clientes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Crear nuevo cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan\",\n  \"segundoNombre\": \"Carlos\",\n  \"apellido\": \"López\",\n  \"segundoApellido\": \"García\",\n  \"email\": \"juan.lopez@example.com\",\n  \"telefono\": \"3105551234\",\n  \"direccion\": \"Calle 10 #20-30\",\n  \"residencia\": \"Bogotá\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/clientes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "clientes"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Pablo\",\n  \"apellido\": \"López García\",\n  \"email\": \"juanpablo.lopez@example.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/clientes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "clientes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/clientes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "clientes", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏢 MÓDULO FRANQUICIAS",
+      "item": [
+        {
+          "name": "Crear franquicia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Mi Franquicia\",\n  \"sucursales\": []\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api"]
+            }
+          }
+        },
+        {
+          "name": "Crear franquicia (WebFlux)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Franquicia Reactiva\",\n  \"sucursales\": []\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/webflux",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "webflux"]
+            }
+          }
+        },
+        {
+          "name": "Agregar sucursal a franquicia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sucursal Centro\",\n  \"productos\": []\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/1/sucursales",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "1", "sucursales"]
+            }
+          }
+        },
+        {
+          "name": "Agregar sucursal (WebFlux)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sucursal Norte\",\n  \"productos\": []\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/webflux/1/sucursales",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "webflux", "1", "sucursales"]
+            }
+          }
+        },
+        {
+          "name": "Agregar producto a sucursal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Laptop\",\n  \"stock\": 50\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/1/sucursales/1/productos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "1", "sucursales", "1", "productos"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar stock de producto",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "75"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/1/sucursales/1/productos/1/stock",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "1", "sucursales", "1", "productos", "1", "stock"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar producto",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/1/sucursales/1/productos/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "1", "sucursales", "1", "productos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Obtener producto con más stock",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/1/producto-max-stock",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "1", "producto-max-stock"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar nombre de franquicia",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "\"Nueva Franquicia\""
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/franquicias/1/nombre",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "franquicias", "1", "nombre"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar nombre de sucursal",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "\"Sucursal Sur\""
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/franquicias/1/sucursales/1/nombre",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "franquicias", "1", "sucursales", "1", "nombre"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar nombre de producto",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "\"Laptop Dell\""
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/franquicias/1/sucursales/1/productos/1/nombre",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "franquicias", "1", "sucursales", "1", "productos", "1", "nombre"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🛡️ MÓDULO PÓLIZAS",
+      "item": [
+        {
+          "name": "Listar todas las pólizas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/polizas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "polizas"]
+            }
+          }
+        },
+        {
+          "name": "Listar pólizas COLECTIVAS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/polizas?tipo=COLECTIVA",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "polizas"],
+              "query": [
+                {
+                  "key": "tipo",
+                  "value": "COLECTIVA"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar pólizas ACTIVAS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/polizas?estado=ACTIVA",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "polizas"],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "ACTIVA"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar pólizas COLECTIVAS ACTIVAS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/polizas?tipo=COLECTIVA&estado=ACTIVA",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "polizas"],
+              "query": [
+                {
+                  "key": "tipo",
+                  "value": "COLECTIVA"
+                },
+                {
+                  "key": "estado",
+                  "value": "ACTIVA"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener riesgos de póliza",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/polizas/4/riesgos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "polizas", "4", "riesgos"]
+            }
+          }
+        },
+        {
+          "name": "Renovar póliza",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ipc\": 3.5\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/polizas/1/renovar",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "polizas", "1", "renovar"]
+            }
+          }
+        },
+        {
+          "name": "Cancelar póliza",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/polizas/1/cancelar",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "polizas", "1", "cancelar"]
+            }
+          }
+        },
+        {
+          "name": "Agregar riesgo a póliza",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Robo de efectivo\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/polizas/5/riesgos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "polizas", "5", "riesgos"]
+            }
+          }
+        },
+        {
+          "name": "Cancelar riesgo",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/polizas/riesgos/1/cancelar",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "polizas", "riesgos", "1", "cancelar"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
