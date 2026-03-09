@@ -54,7 +54,7 @@ public class PolizaServiceImpl implements IPolizaService {
 	public Poliza renovar(Long polizaId, Double ipc) {
 		Optional<Poliza> polizaOpt = polizaDao.findById(polizaId);
 
-		if (polizaOpt.isEmpty()) {
+		if (!polizaOpt.isPresent()) {
 			throw new IllegalArgumentException("Póliza no encontrada");
 		}
 
@@ -84,7 +84,7 @@ public class PolizaServiceImpl implements IPolizaService {
 	public Poliza cancelar(Long polizaId) {
 		Optional<Poliza> polizaOpt = polizaDao.findById(polizaId);
 
-		if (polizaOpt.isEmpty()) {
+		if (!polizaOpt.isPresent()) {
 			throw new IllegalArgumentException("Póliza no encontrada");
 		}
 
@@ -108,7 +108,7 @@ public class PolizaServiceImpl implements IPolizaService {
 	public Riesgo agregarRiesgo(Long polizaId, Riesgo riesgo) {
 		Optional<Poliza> polizaOpt = polizaDao.findById(polizaId);
 
-		if (polizaOpt.isEmpty()) {
+		if (!polizaOpt.isPresent()) {
 			throw new IllegalArgumentException("Póliza no encontrada");
 		}
 
@@ -138,7 +138,7 @@ public class PolizaServiceImpl implements IPolizaService {
 	public List<Riesgo> obtenerRiesgos(Long polizaId) {
 		Optional<Poliza> polizaOpt = polizaDao.findById(polizaId);
 
-		if (polizaOpt.isEmpty()) {
+		if (!polizaOpt.isPresent()) {
 			throw new IllegalArgumentException("Póliza no encontrada");
 		}
 
@@ -150,7 +150,7 @@ public class PolizaServiceImpl implements IPolizaService {
 	public Riesgo cancelarRiesgo(Long riesgoId) {
 		Optional<Riesgo> riesgoOpt = riesgoDao.findById(riesgoId);
 
-		if (riesgoOpt.isEmpty()) {
+		if (!riesgoOpt.isPresent()) {
 			throw new IllegalArgumentException("Riesgo no encontrado");
 		}
 
@@ -161,4 +161,3 @@ public class PolizaServiceImpl implements IPolizaService {
 		return riesgoDao.save(riesgo);
 	}
 }
-
